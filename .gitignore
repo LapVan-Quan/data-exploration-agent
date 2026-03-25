@@ -1,0 +1,15 @@
+# Environment variables
+.env
+
+# Node.js dependencies
+node_modules/
+chroma_db/
+.langgraph_api/
+__pycache__/
+_test/
+.DS_Store
+
+# Database files (SQLite, local DBs)
+*.db
+*.sqlite
+*.sqlite3

@@ -1,0 +1,298 @@
+{
+    "tables": [
+        {
+            "name": "sales_suppliers",
+            "description": "This table stores information about suppliers, including their ID, name, ingredient, location, and approval status.",
+            "columns": [
+                {
+                    "name": "supplierID",
+                    "type": "INTEGER"
+                },
+                {
+                    "name": "name",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "ingredient",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "continent",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "city",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "district",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "size",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "longitude",
+                    "type": "REAL"
+                },
+                {
+                    "name": "latitude",
+                    "type": "REAL"
+                },
+                {
+                    "name": "approved",
+                    "type": "TEXT"
+                }
+            ],
+            "primary_keys": [
+                "supplierID"
+            ],
+            "foreign_keys": []
+        },
+        {
+            "name": "media_gold_reviews_chunked",
+            "description": "This table stores chunked reviews for franchises, including the franchise ID, review date, and chunked text.",
+            "columns": [
+                {
+                    "name": "franchiseID",
+                    "type": "INTEGER"
+                },
+                {
+                    "name": "review_date",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "chunked_text",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "chunk_id",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "review_uri",
+                    "type": "TEXT"
+                }
+            ],
+            "primary_keys": [
+                "franchiseID",
+                "chunk_id"
+            ],
+            "foreign_keys": [
+                {
+                    "column": "franchiseID",
+                    "ref_table": "sales_franchises",
+                    "ref_col": "franchiseID"
+                }
+            ]
+        },
+        {
+            "name": "sales_customers",
+            "description": "This table stores information about customers, including their ID, name, email, phone number, address, and demographic data.",
+            "columns": [
+                {
+                    "name": "customerID",
+                    "type": "INTEGER"
+                },
+                {
+                    "name": "first_name",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "last_name",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "email_address",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "phone_number",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "address",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "city",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "state",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "country",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "continent",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "postal_zip_code",
+                    "type": "INTEGER"
+                },
+                {
+                    "name": "gender",
+                    "type": "TEXT"
+                }
+            ],
+            "primary_keys": [
+                "customerID"
+            ],
+            "foreign_keys": []
+        },
+        {
+            "name": "sales_franchises",
+            "description": "This table stores information about franchises, including their ID, name, location, size, and supplier ID.",
+            "columns": [
+                {
+                    "name": "franchiseID",
+                    "type": "INTEGER"
+                },
+                {
+                    "name": "name",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "city",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "district",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "zipcode",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "country",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "size",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "longitude",
+                    "type": "REAL"
+                },
+                {
+                    "name": "latitude",
+                    "type": "REAL"
+                },
+                {
+                    "name": "supplierID",
+                    "type": "INTEGER"
+                }
+            ],
+            "primary_keys": [
+                "franchiseID"
+            ],
+            "foreign_keys": [
+                {
+                    "column": "supplierID",
+                    "ref_table": "sales_suppliers",
+                    "ref_col": "supplierID"
+                }
+            ]
+        },
+        {
+            "name": "media_customer_reviews",
+            "description": "This table stores customer reviews for franchises, including the review text, franchise ID, and review date.",
+            "columns": [
+                {
+                    "name": "review",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "franchiseID",
+                    "type": "INTEGER"
+                },
+                {
+                    "name": "review_date",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "new_id",
+                    "type": "INTEGER"
+                }
+            ],
+            "primary_keys": [
+                "new_id"
+            ],
+            "foreign_keys": [
+                {
+                    "column": "franchiseID",
+                    "ref_table": "sales_franchises",
+                    "ref_col": "franchiseID"
+                }
+            ]
+        },
+        {
+            "name": "sales_transactions",
+            "description": "This table stores information about sales transactions, including the transaction ID, customer ID, franchise ID, date, product, quantity, price, and payment method.",
+            "columns": [
+                {
+                    "name": "transactionID",
+                    "type": "INTEGER"
+                },
+                {
+                    "name": "customerID",
+                    "type": "INTEGER"
+                },
+                {
+                    "name": "franchiseID",
+                    "type": "INTEGER"
+                },
+                {
+                    "name": "dateTime",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "product",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "quantity",
+                    "type": "INTEGER"
+                },
+                {
+                    "name": "unitPrice",
+                    "type": "INTEGER"
+                },
+                {
+                    "name": "totalPrice",
+                    "type": "INTEGER"
+                },
+                {
+                    "name": "paymentMethod",
+                    "type": "TEXT"
+                },
+                {
+                    "name": "cardNumber",
+                    "type": "INTEGER"
+                }
+            ],
+            "primary_keys": [
+                "transactionID"
+            ],
+            "foreign_keys": [
+                {
+                    "column": "customerID",
+                    "ref_table": "sales_customers",
+                    "ref_col": "customerID"
+                },
+                {
+                    "column": "franchiseID",
+                    "ref_table": "sales_franchises",
+                    "ref_col": "franchiseID"
+                }
+            ]
+        }
+    ]
+}

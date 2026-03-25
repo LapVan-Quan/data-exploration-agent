@@ -1,0 +1,12 @@
+{
+    "graphs": {
+      "agent": "./app.py:compiled_graph"
+    },
+    "dependencies": ["."],
+    "ui": {
+        "agent": "./ui/plots.tsx"
+    },
+    "bundler": {
+        "external": ["react-plotly.js", "plotly.js"] 
+      }
+}
